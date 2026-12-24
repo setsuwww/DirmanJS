@@ -49,8 +49,5 @@
     "tsup": "^8.5.1",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
-  },
-  "dependencies": {
-    "dirmanjs": "^0.0.0-stage"
   }
 }
