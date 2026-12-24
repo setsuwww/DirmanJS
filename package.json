@@ -1,14 +1,14 @@
 {
   "name": "dirmanjs",
   "version": "0.1.0",
-  "description": "Library JavaScript/TypeScript super ringan untuk memformat mata uang Asia dan Eropa.",
+  "description": "Lightweight TypeScript utilities for formatting and readable calculations.",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "import": {
-        "types": "./dist/index.d.mts",
+        "types": "./dist/index.d.ts",
         "default": "./dist/index.mjs"
       },
       "require": {
@@ -30,26 +30,27 @@
     "prepublishOnly": "npm run test && npm run build"
   },
   "keywords": [
-    "currency",
-    "money",
+    "dirmanjs",
+    "typescript",
+    "javascript",
     "format",
-    "rupiah",
-    "idr",
-    "asia",
-    "europe",
-    "intl"
+    "currency",
+    "percentage",
+    "calculation",
+    "utility",
+    "zero-dependency"
   ],
   "author": "Rifqi",
   "license": "MIT",
   "sideEffects": false,
-  "directories": {
-    "test": "test"
-  },
   "type": "commonjs",
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "tsdown": "^0.23.11",
+    "tsup": "^8.5.1",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "dirmanjs": "^0.0.0-stage"
   }
 }

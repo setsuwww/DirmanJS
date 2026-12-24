@@ -1,83 +1,133 @@
-# Dirmanjs
+# DirmanJS
 
-[![npm version](https://shields.io)](https://npmjs.com)
-[![bundle size](https://shields.io)](https://bundlephobia.com)
-[![license](https://shields.io)](LICENSE)
+**Lightweight JavaScript utilities for formatting and readable calculations.**
 
-Library JavaScript/TypeScript super ringan (*zero-dependency*) untuk memformat mata uang Asia, Eropa, dan global dengan sintaks yang singkat dan intuitif.
+DirmanJS is a lightweight TypeScript-first utility library with zero runtime dependencies. It provides simple APIs for number formatting, currency formatting, percentages, and chainable arithmetic.
 
-## Fitur Utama
+## Features
 
-- **Sintaks Simpel & Fleksibel:** Mendukung kode ISO (`IDR`, `EUR`, `JPY`) maupun alias santai (`rp`, `euro`, `yen`, `won`) secara *case-insensitive*.
-- **Cakupan Asia & Eropa:** Siap pakai untuk berbagai mata uang populer di kawasan Asia dan Eropa.
-- **Zero-Dependency & Super Ringan:** Dibangun di atas `Intl.NumberFormat` bawaan JavaScript tanpa membengkakkan ukuran *bundle*.
-- **Mode Compact & Custom Opsi:** Mendukung format singkat (seperti `Rp 1,5 jt` atau `€1.5K`), pengaturan desimal, hingga *unformat* kembali ke angka murni.
-- **TypeScript Ready:** Dilengkapi definisi tipe bawaan untuk *autocomplete* penuh di editor.
+- **Number Formatting** — Format numbers with custom prefixes, locales, and decimal precision.
+- **Currency Formatting** — Format popular currencies using ISO currency codes or aliases.
+- **Percentage Formatting** — Convert decimal values into readable percentages.
+- **Readable Calculations** — Perform arithmetic through a simple chainable API.
+- **TypeScript First** — Built-in TypeScript declarations.
+- **Zero Runtime Dependencies** — Powered by native JavaScript APIs.
 
-## Instalasi
+## Installation
 
 ```bash
-# Menggunakan npm
 npm install dirmanjs
-
-# Menggunakan yarn
-yarn add dirmanjs
-
-# Menggunakan pnpm
-pnpm add dirmanjs
 ```
 
-## Penggunaan Dasar
+## Usage
 
-```javascript
-import { formatMoney } from 'dirmanjs';
+### Number Formatting
 
-// Menggunakan alias santai
-formatMoney('rp', 1500000);      // "Rp 1.500.000"
-formatMoney('yen', 2500);        // "¥2,500"
-formatMoney('euro', 99.5);       // "€99,50"
+```ts
+import { format } from "dirmanjs";
 
-// Menggunakan kode standar ISO 4217 (case-insensitive)
-formatMoney('IDR', 75000);       // "Rp 75.000"
-formatMoney('KRW', 50000);       // "₩50,000"
-formatMoney('GBP', 120.75);      // "£120.75"
+format("Rp", 150000);
+// Rp150.000
+
+format("$", 1500.5, {
+  locale: "en-US",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+// $1,500.50
 ```
 
-## Opsi Lanjutan (Planned / Roadmap)
+### Currency Formatting
 
-```javascript
-import { formatMoney, parseMoney } from 'dirmanjs';
+```ts
+import { formatMoney } from "dirmanjs";
 
-// Format ringkas (Compact)
-formatMoney('rp', 1500000, { compact: true }); // "Rp 1,5 jt"
+formatMoney("IDR", 150000);
+// Rp150.000,00
 
-// Menampilkan/menyembunyikan desimal
-formatMoney('rp', 50000, { decimal: true });    // "Rp 50.000,00"
+formatMoney("USD", 100);
+// $100.00
 
-// Mengubah string mata uang kembali menjadi angka
-parseMoney('Rp 1.500.000');                    // 1500000
+formatMoney("yen", 2500);
+// ¥2,500
 ```
 
-## Daftar Mata Uang yang Didukung
+Currency codes and aliases are case-insensitive.
 
-| Kawasan | Mata Uang | Kode ISO | Alias Diterima | Contoh Output |
-| :--- | :--- | :--- | :--- | :--- |
-| **Asia** | Rupiah Indonesia | `IDR` | `rp`, `rupiah` | `Rp 10.000` |
-| **Asia** | Yen Jepang | `JPY` | `yen` | `¥1,000` |
-| **Asia** | Won Korea Selatan | `KRW` | `won` | `₩10,000` |
-| **Asia** | Dolar Singapura | `SGD` | `sgd` | `S$100.00` |
-| **Asia** | Ringgit Malaysia | `MYR` | `rm`, `ringgit` | `RM 100.00` |
-| **Eropa** | Euro | `EUR` | `eur`, `euro` | `€100,00` |
-| **Eropa** | Pound Sterling | `GBP` | `gbp`, `pound` | `£100.00` |
-| **Eropa** | Franc Swiss | `CHF` | `chf`, `franc` | `CHF 100.00` |
+### Percentage Formatting
 
-*(Daftar lengkap mata uang terus diperbarui)*
+```ts
+import { percentage } from "dirmanjs";
 
-## Kontribusi & Masukan
+percentage("0", 0.2712);
+// 27%
 
-Punya saran mata uang baru atau menemukan *bug*? Silakan buka [Issues](https://github.com) atau kirim *Pull Request*. Feedback dari kalian sangat membantu pengembangan library ini!
+percentage("0.0", 0.2712);
+// 27,1%
 
-## Lisensi
+percentage("0.00", 0.2712);
+// 27,12%
+```
 
-Proyek ini dirilis di bawah lisensi [MIT](LICENSE).
-# DirmanJS
+The input value is treated as a decimal ratio. For example, `0.25` represents `25%`.
+
+Supported patterns: `"0"`, `"0.0"`, `"0.00"`, and other equivalent decimal-place patterns.
+
+### Readable Calculations
+
+```ts
+import { calc } from "dirmanjs";
+
+const total = calc(150000)
+  .subtract(25000)
+  .multiply(2)
+  .divide(2)
+  .value();
+
+console.log(total);
+// 125000
+```
+
+Available operations:
+
+- `.add(value)`
+- `.subtract(value)`
+- `.multiply(value)`
+- `.divide(value)`
+- `.value()`
+
+Each operation returns a new calculation instance without modifying the previous one.
+
+## Supported Currencies
+
+| Currency | ISO Code | Aliases |
+|---|---|---|
+| Indonesian Rupiah | IDR | `rp`, `rupiah` |
+| Japanese Yen | JPY | `yen` |
+| South Korean Won | KRW | `won` |
+| Singapore Dollar | SGD | `sgd` |
+| Malaysian Ringgit | MYR | `rm`, `ringgit` |
+| Euro | EUR | `euro` |
+| British Pound | GBP | `pound` |
+| Swiss Franc | CHF | `franc` |
+| US Dollar | USD | `dollar` |
+
+Currency formatting uses the locale configured for each supported currency.
+
+## Error Handling
+
+DirmanJS validates numeric inputs and rejects non-finite values.
+
+- Invalid numeric values throw `TypeError`.
+- Unsupported currencies throw `RangeError`.
+- Division by zero throws `RangeError`.
+- Invalid percentage patterns throw `TypeError`.
+
+## Requirements
+
+- JavaScript ES2020 or later.
+- No runtime dependencies.
+
+## License
+
+MIT © 2026 Rifqi

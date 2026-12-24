@@ -1,11 +1,12 @@
-import { defineConfig } from 'tsup';
+import { defineConfig } from "tsup";
 
 export default defineConfig({
-  entry: ['src/index.ts'],
-  format: ['cjs', 'esm'],
+  entry: ["src/index.ts"],
+  format: ["cjs", "esm"],
   dts: false,
   splitting: false,
   sourcemap: false,
   clean: true,
   minify: true,
+  target: "es2020",
 });
