@@ -6,7 +6,7 @@ on:
       - main
     paths:
       - "pages/**"
-      - ".github/workflows/deploy-pages.yml"
+      - ".github/workflows/deploy-pages.yaml"
   workflow_dispatch:
 
 permissions:
